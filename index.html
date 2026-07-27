@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-fontsize="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>국민 재난·안전 행동요령 요약 가이드</title>
+  <meta name="description" content="폭염, 한파, 호우, 태풍, 미세먼지, 지진, 화재 등 재난 및 안전 상황 발생 시 모바일에서 즉시 확인하고 체크할 수 있는 국민 행동요령">
+  <style>
+    /* ==========================================================================
+       1. CORE DESIGN SYSTEM & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      /* Colors - Light Theme Default */
+      --bg-primary: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #ffffff;
+      --bg-subtle: #eef2f7;
+      --text-main: #191f28;
+      --text-muted: #4e5968;
+      --text-subtle: #8b95a1;
+      --border-color: #e5e8eb;
+      --border-focus: #3182f6;
+
+      /* Status & Accent Colors */
+      --primary: #3182f6;
+      --primary-hover: #1b64da;
+      --primary-light: #e8f3ff;
+      --danger: #f04438;
+      --danger-light: #fee4e2;
+      --warning: #f79009;
+      --warning-light: #fffaeb;
+      --success: #12b76a;
+      --success-light: #d1fad6;
+      --info: #06aed4;
+      --info-light: #cff9fe;
+
+      /* Disaster Theme Colors */
+      --heat-color: #e65100;
+      --heat-bg: #fff3e0;
+      --cold-color: #0277bd;
+      --cold-bg: #e1f5fe;
+      --rain-color: #1565c0;
+      --rain-bg: #e8eaf6;
+      --typhoon-color: #00838f;
+      --typhoon-bg: #e0f7fa;
+      --dust-color: #8d6e63;
+      --dust-bg: #efebe9;
+      --quake-color: #6a1b9a;
+      --quake-bg: #f3e5f5;
+      --fire-color: #d32f2f;
+      --fire-bg: #ffebee;
+
+      /* Shadows & Radii */
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      /* Base Font Sizes */
+      --font-base: 16px;
+      --font-xs: 0.75rem;
+      --font-sm: 0.875rem;
+      --font-md: 1rem;
+      --font-lg: 1.125rem;
+      --font-xl: 1.35rem;
+      --font-2xl: 1.65rem;
+
+      /* Transitions */
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Dark Mode Override */
+    [data-theme="dark"] {
+      --bg-primary: #12151a;
+      --bg-surface: #1c2128;
+      --bg-surface-elevated: #242b35;
+      --bg-subtle: #2d3542;
+      --text-main: #f0f4f8;
+      --text-muted: #9fb0c3;
+      --text-subtle: #6c7d93;
+      --border-color: #2d354e;
+      --border-focus: #5296fb;
+
+      --primary: #4593fc;
+      --primary-light: rgba(49, 130, 246, 0.2);
+      --danger: #f97066;
+      --danger-light: rgba(240, 68, 56, 0.2);
+      --warning: #fab842;
+      --warning-light: rgba(247, 144, 9, 0.2);
+      --success: #32d583;
+      --success-light: rgba(18, 183, 106, 0.2);
+
+      --heat-bg: rgba(230, 81, 0, 0.25);
+      --cold-bg: rgba(2, 119, 189, 0.25);
+      --rain-bg: rgba(21, 101, 192, 0.25);
+      --typhoon-bg: rgba(0, 131, 143, 0.25);
+      --dust-bg: rgba(141, 110, 99, 0.25);
+      --quake-bg: rgba(106, 27, 154, 0.25);
+      --fire-bg: rgba(211, 47, 47, 0.25);
+    }
+
+    /* Blackout / Emergency High Contrast Mode */
+    [data-theme="blackout"] {
+      --bg-primary: #000000;
+      --bg-surface: #000000;
+      --bg-surface-elevated: #111111;
+      --bg-subtle: #222222;
+      --text-main: #ffffff;
+      --text-muted: #dddddd;
+      --text-subtle: #aaaaaa;
+      --border-color: #555555;
+      --border-focus: #ffff00;
+
+      --primary: #ffff00;
+      --primary-light: #333300;
+      --danger: #ff3333;
+      --danger-light: #440000;
+      --warning: #ffaa00;
+      --warning-light: #442200;
+      --success: #00ff66;
+      --success-light: #004411;
+
+      --heat-color: #ff9900;
+      --heat-bg: #331a00;
+      --cold-color: #33ffff;
+      --cold-bg: #003333;
+      --rain-color: #3399ff;
+      --rain-bg: #001a33;
+      --typhoon-color: #00ffff;
+      --typhoon-bg: #003333;
+      --dust-color: #ffcc00;
+      --dust-bg: #332b00;
+      --quake-color: #ff66ff;
+      --quake-bg: #330033;
+      --fire-color: #ff3300;
+      --fire-bg: #330a00;
+    }
+
+    /* Font Size Settings */
+    [data-fontsize="small"] { --font-base: 14px; }
+    [data-fontsize="medium"] { --font-base: 16px; }
+    [data-fontsize="large"] { --font-base: 18px; }
+    [data-fontsize="xlarge"] { --font-base: 20px; }
+
+    /* ==========================================================================
+       2. BASE & RESET STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--font-base);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Mobile Container Shell */
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    /* ==========================================================================
+       3. HEADER & CONTROLS TOOLBAR
+       ========================================================================== */
+    .app-header {
+      background-color: var(--bg-surface);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background-color: var(--danger);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: var(--font-lg);
+      box-shadow: 0 2px 8px rgba(240, 68, 56, 0.3);
+    }
+
+    .brand-text h1 {
+      font-size: var(--font-lg);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: var(--font-xs);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Toolbar Controls (Font & Theme) */
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .font-zoom-group {
+      display: flex;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-full);
+      padding: 2px;
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-icon {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      font-size: var(--font-xs);
+      font-weight: 700;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-icon.active, .btn-icon:hover {
+      background-color: var(--bg-surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-toggle-btn {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: var(--radius-full);
+      padding: 6px 12px;
+      font-size: var(--font-xs);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Search Box */
+    .search-box {
+      position: relative;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 40px 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: var(--font-sm);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      border-color: var(--border-focus);
+      background-color: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-subtle);
+      font-size: var(--font-md);
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear-btn.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. EMERGENCY CONTACTS (ONE-CLICK ACTION BUTTONS)
+       ========================================================================== */
+    .emergency-bar {
+      padding: 16px 20px 8px 20px;
+    }
+
+    .section-label {
+      font-size: var(--font-xs);
+      font-weight: 800;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .emergency-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 4px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      text-align: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emergency-card:active {
+      transform: scale(0.96);
+    }
+
+    .emergency-card.e-119 {
+      background: linear-gradient(135deg, #f04438, #d92d20);
+    }
+
+    .emergency-card.e-112 {
+      background: linear-gradient(135deg, #1570ef, #175cd3);
+    }
+
+    .emergency-card.e-110 {
+      background: linear-gradient(135deg, #088ab2, #0e7090);
+    }
+
+    .emergency-card.e-1339 {
+      background: linear-gradient(135deg, #079455, #087443);
+    }
+
+    .emergency-card .e-num {
+      font-size: var(--font-lg);
+      line-height: 1.1;
+      font-family: inherit;
+    }
+
+    .emergency-card .e-name {
+      font-size: var(--font-xs);
+      font-weight: 600;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .emergency-tip-banner {
+      margin-top: 8px;
+      background-color: var(--danger-light);
+      border: 1px solid var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: var(--font-xs);
+      color: var(--danger);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       5. QUICK CHECKLIST (외출 전 필수 확인사항)
+       ========================================================================== */
+    .quick-checklist-section {
+      padding: 12px 20px;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: var(--font-md);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      width: 0%;
+      transition: width 0.3s ease;
+      border-radius: var(--radius-full);
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition);
+    }
+
+    .check-item:hover {
+      border-color: var(--border-focus);
+    }
+
+    .check-item.completed {
+      background-color: var(--success-light);
+      border-color: var(--success);
+    }
+
+    .check-item.completed .item-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .custom-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--text-subtle);
+      background-color: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: var(--transition);
+    }
+
+    .check-item.completed .custom-checkbox {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .item-content {
+      flex: 1;
+    }
+
+    .item-text {
+      font-size: var(--font-sm);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .item-subtext {
+      font-size: var(--font-xs);
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .btn-reset {
+      font-size: var(--font-xs);
+      color: var(--text-subtle);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .btn-reset:hover {
+      color: var(--danger);
+    }
+
+    /* ==========================================================================
+       6. MAIN DISASTER CATEGORY TABS & NAVIGATION
+       ========================================================================== */
+    .category-nav-section {
+      padding: 4px 20px 12px 20px;
+    }
+
+    .tab-scroll-wrapper {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE */
+    }
+
+    .tab-scroll-wrapper::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    .cat-tab-btn {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: var(--font-sm);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cat-tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cat-tab-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px var(--primary-light);
+    }
+
+    /* Specific Tab Active Branding Colors */
+    .cat-tab-btn[data-cat="heat"].active { background-color: var(--heat-color); border-color: var(--heat-color); }
+    .cat-tab-btn[data-cat="cold"].active { background-color: var(--cold-color); border-color: var(--cold-color); }
+    .cat-tab-btn[data-cat="rain"].active { background-color: var(--rain-color); border-color: var(--rain-color); }
+    .cat-tab-btn[data-cat="typhoon"].active { background-color: var(--typhoon-color); border-color: var(--typhoon-color); }
+    .cat-tab-btn[data-cat="dust"].active { background-color: var(--dust-color); border-color: var(--dust-color); }
+    .cat-tab-btn[data-cat="quake"].active { background-color: var(--quake-color); border-color: var(--quake-color); }
+    .cat-tab-btn[data-cat="fire"].active { background-color: var(--fire-color); border-color: var(--fire-color); }
+
+    /* ==========================================================================
+       7. CATEGORY CONTENT & ACCORDION / CHECKLISTS
+       ========================================================================== */
+    .disaster-content-area {
+      padding: 0 20px;
+    }
+
+    .category-banner {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .banner-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .banner-info h2 {
+      font-size: var(--font-lg);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .banner-info p {
+      font-size: var(--font-xs);
+      margin-top: 4px;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    /* Phase Sub-Tabs (발생 전 / 발생 중 / 발생 후) */
+    .phase-subtabs {
+      display: flex;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .phase-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: var(--font-xs);
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .phase-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* DOs & DON'Ts Badges Grid */
+    .dos-donts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .do-box, .dont-box {
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: var(--font-xs);
+    }
+
+    .do-box {
+      background-color: var(--success-light);
+      border: 1px solid var(--success);
+    }
+
+    .do-box .box-title {
+      color: var(--success);
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dont-box {
+      background-color: var(--danger-light);
+      border: 1px solid var(--danger);
+    }
+
+    .dont-box .box-title {
+      color: var(--danger);
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .box-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .box-list li::before {
+      content: "• ";
+    }
+
+    /* Accordion Style Detail Guide */
+    .accordion-item {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .accordion-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: var(--font-sm);
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .accordion-header:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .accordion-icon {
+      font-size: var(--font-md);
+      transition: transform 0.3s;
+      color: var(--text-subtle);
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .accordion-body {
+      padding: 0 16px 14px 16px;
+      display: none;
+      border-top: 1px dashed var(--border-color);
+      margin-top: 4px;
+      padding-top: 10px;
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. VULNERABLE GROUPS & PETS SECTION (교통약자 & 반려동물)
+       ========================================================================== */
+    .vulnerable-section {
+      padding: 16px 20px 0 20px;
+    }
+
+    .vuln-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .vuln-tab-btn {
+      padding: 10px 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      border-radius: var(--radius-md);
+      font-size: var(--font-xs);
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .vuln-tab-btn.active {
+      background-color: var(--bg-subtle);
+      border-color: var(--text-main);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vuln-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      padding: 14px;
+      font-size: var(--font-sm);
+    }
+
+    .vuln-card h3 {
+      font-size: var(--font-sm);
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bullet-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: var(--font-xs);
+    }
+
+    /* Search Result Empty State */
+    .search-no-results {
+      padding: 30px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .search-no-results h3 {
+      font-size: var(--font-md);
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       9. FOOTER & UTILITIES & PRINT STYLES
+       ========================================================================== */
+    .print-btn-container {
+      padding: 0 20px 16px 20px;
+      margin-top: 10px;
+    }
+
+    .print-action-btn {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--primary);
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: var(--font-sm);
+      font-weight: 800;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .print-action-btn:hover {
+      background-color: var(--primary-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .app-footer {
+      margin-top: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      font-size: var(--font-xs);
+      color: var(--text-subtle);
+    }
+
+    .gov-footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .gov-logo {
+      height: 32px;
+      width: auto;
+      max-width: 40px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .gov-text-box {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .gov-dept {
+      display: block;
+      font-size: var(--font-md);
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .gov-sub {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .footer-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      .app-container {
+        box-shadow: none !important;
+        max-width: 100% !important;
+      }
+      .app-header, .print-btn-container, .theme-toggle-btn, .font-zoom-group, .btn-reset, .search-box {
+        display: none !important;
+      }
+      .card, .category-banner, .check-item, .accordion-item {
+        break-inside: avoid;
+        border: 1px solid #ccc !important;
+      }
+    }
+
+    /* Utility Hidden Class */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- ==========================================================================
+         HEADER & TOP CONTROLS
+         ========================================================================== -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-title">
+          <div class="brand-icon">🚨</div>
+          <div class="brand-text">
+            <h1>재난안전 행동요령</h1>
+            <p>위급 상황 행동 가이드 & 체크리스트</p>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <!-- Font Size Zoom -->
+          <div class="font-zoom-group">
+            <button class="btn-icon" id="btn-font-sm" title="폰트 축소">A-</button>
+            <button class="btn-icon active" id="btn-font-md" title="보통 폰트">보통</button>
+            <button class="btn-icon" id="btn-font-lg" title="폰트 확대">A+</button>
+          </div>
+
+          <!-- Theme Switcher (Light / Dark / Blackout) -->
+          <button class="theme-toggle-btn" id="theme-toggle-btn" title="화면 모드 변경">
+            <span id="theme-icon">☀️</span>
+            <span id="theme-text">라이트</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Realtime Search Input -->
+      <div class="search-box">
+        <input type="text" id="search-input" class="search-input" placeholder="검색어를 입력하세요 (예: 화재, 엘리베이터, 약, 마스크)">
+        <button class="search-clear-btn" id="search-clear-btn" title="지우기">✕</button>
+      </div>
+    </header>
+
+    <!-- ==========================================================================
+         1. EMERGENCY CONTACTS (원클릭 전화 연결)
+         ========================================================================== -->
+    <section class="emergency-bar">
+      <div class="section-label">
+        <span>⚡ 응급 상황 원클릭 바로연결</span>
+        <span>터치 즉시 통화</span>
+      </div>
+      <div class="emergency-grid">
+        <a href="tel:119" class="emergency-card e-119">
+          <span class="e-num">119</span>
+          <span class="e-name">소방/구급</span>
+        </a>
+        <a href="tel:112" class="emergency-card e-112">
+          <span class="e-num">112</span>
+          <span class="e-name">경찰청</span>
+        </a>
+        <a href="tel:110" class="emergency-card e-110">
+          <span class="e-num">110</span>
+          <span class="e-name">정부민원</span>
+        </a>
+        <a href="tel:1339" class="emergency-card e-1339">
+          <span class="e-num">1339</span>
+          <span class="e-name">응급의료</span>
+        </a>
+      </div>
+      <div class="emergency-tip-banner">
+        <span>💡</span> 119 신고 팁: [현재 정확한 위치] + [사고 상황] + [부상자 수]를 전달하세요.
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         2. QUICK CHECKLIST (외출 전 필수 확인사항)
+         ========================================================================== -->
+    <section class="quick-checklist-section" id="quick-checklist-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🚪</span> 외출 전 필수 확인사항 (Quick Check)
+          </div>
+          <button class="btn-reset" id="reset-quick-btn">초기화</button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="quick-progress-fill"></div>
+        </div>
+
+        <div class="checklist-items" id="quick-checklist-container">
+          <!-- Rendered dynamically by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. DISASTER CATEGORY NAVIGATION TABS
+         ========================================================================== -->
+    <section class="category-nav-section" id="category-nav-section">
+      <div class="section-label">
+        <span>📢 상황별 행동요령 카테고리</span>
+      </div>
+      <div class="tab-scroll-wrapper" id="disaster-tabs">
+        <button class="cat-tab-btn active" data-cat="heat">☀️ 폭염</button>
+        <button class="cat-tab-btn" data-cat="cold">❄️ 한파</button>
+        <button class="cat-tab-btn" data-cat="rain">🌧️ 호우</button>
+        <button class="cat-tab-btn" data-cat="typhoon">🌀 태풍</button>
+        <button class="cat-tab-btn" data-cat="dust">😷 미세먼지</button>
+        <button class="cat-tab-btn" data-cat="quake">🌋 지진</button>
+        <button class="cat-tab-btn" data-cat="fire">🔥 화재</button>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. DYNAMIC DISASTER GUIDELINES CONTAINER
+         ========================================================================== -->
+    <main class="disaster-content-area" id="disaster-content-area">
+      <!-- Dynamic category content rendered here -->
+    </main>
+
+    <!-- Search No Results Box -->
+    <div class="search-no-results" id="search-no-results">
+      <h3>🔍 검색 결과가 없습니다</h3>
+      <p>다른 키워드(예: 창문, 엘리베이터, 마스크, 약)로 검색해 보세요.</p>
+    </div>
+
+    <!-- ==========================================================================
+         5. VULNERABLE GROUPS & PETS (교통약자 및 반려동물)
+         ========================================================================== -->
+    <section class="vulnerable-section" id="vulnerable-section">
+      <div class="section-label">
+        <span>👨‍👩‍👧‍👦 교통약자 & 반려동물 동반 가구 지침</span>
+      </div>
+      <div class="vuln-tabs" id="vuln-tabs">
+        <button class="vuln-tab-btn active" data-vuln="senior">👵 어르신</button>
+        <button class="vuln-tab-btn" data-vuln="child">👶 아동/어린이</button>
+        <button class="vuln-tab-btn" data-vuln="pet">🐾 반려동물</button>
+      </div>
+
+      <div class="vuln-card" id="vuln-card-content">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PRINT BUTTON & FOOTER WITH DAPA EMBLEM
+         ========================================================================== -->
+    <div class="print-btn-container">
+      <button class="print-action-btn" id="print-action-btn">
+        <span>🖨️</span> 행동요령 인쇄 / PDF 저장
+      </button>
+    </div>
+
+    <footer class="app-footer">
+      <!-- 대한민국 정부 / 방위사업청 마크 (safety/logo.PNG 파일 사용) -->
+      <div class="gov-footer-brand">
+        <img src="logo.PNG" alt="대한민국 정부상징 로고" class="gov-logo">
+        <div class="gov-text-box">
+          <span class="gov-dept">방위사업청</span>
+          <span class="gov-sub">Defense Acquisition Program Administration</span>
+        </div>
+      </div>
+
+      <div class="footer-badge">국민재난안전포털 표준 행동요령 준수</div>
+      <p>본 웹 애플리케이션은 서버 통신 없이 사용자 단말기에서 즉시 실행 가능한 안전 가이드입니다.</p>
+      <p style="margin-top: 4px;">비상 상황 시 항상 119 및 지역 지자체의 방송/안내를 최우선으로 준수하십시오.</p>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT LOGIC
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       DATA STORE: DISASTER KNOWLEDGE BASE
+       ========================================================================== */
+    const DISASTER_DATA = {
+      heat: {
+        title: "폭염 (Extreme Heat)",
+        icon: "☀️",
+        bgColor: "var(--heat-bg)",
+        textColor: "var(--heat-color)",
+        desc: "최고 체감온도가 33도 이상 지속되는 강한 더위 상황",
+        dos: [
+          "가장 무더운 오후 2시~5시 야외활동 자제하기",
+          "물 자주 마시기 (카페인/음주 금지)",
+          "양산, 모자 착용 및 자외선 차단제 바르기",
+          "가까운 무더위 쉼터 위치 사전 확인"
+        ],
+        donts: [
+          "밀폐된 차 안에 아이나 반려동물 홀로 두지 않기",
+          "식사 겯뜨리기/무리한 직사광선 노출 피하기",
+          "어지러움 증상이 있을 때 무리하게 걷지 않기"
+        ],
+        checklists: {
+          before: [
+            { id: "h_b1", text: "가까운 무더위 쉼터(경로당, 주민센터 등) 위치 확인하기" },
+            { id: "h_b2", text: "창문에 암막 커튼이나 차광막 설치하기" },
+            { id: "h_b3", text: "비상용 식수 및 부채/휴대용 선풍기 준비하기" }
+          ],
+          during: [
+            { id: "h_d1", text: "외출 시 양산, 모자, 헐렁한 밝은 옷 착용하기" },
+            { id: "h_d2", text: "갈증을 느끼지 않아도 규칙적으로 물 섭취하기" },
+            { id: "h_d3", text: "현기증/두통 발생 시 즉시 그늘이나 실내로 이동 후 쉬기" }
+          ],
+          after: [
+            { id: "h_a1", text: "열사병 환자 발생 시 119 신고 후 옷을 풀고 시원한 물수건대기" },
+            { id: "h_a2", text: "식중독 예방을 위해 음식물 부패 여부 철저히 확인하기" }
+          ]
+        }
+      },
+      cold: {
+        title: "한파 (Cold Wave)",
+        icon: "❄️",
+        bgColor: "var(--cold-bg)",
+        textColor: "var(--cold-color)",
+        desc: "기온이 급격히 떨어져 동상 및 시설물 동파 위험이 높은 상황",
+        dos: [
+          "외출 시 목도리, 장갑, 모자 겹쳐 입기",
+          "수도계량기 보호함에 헌옷/보온재 채우기",
+          "수도꼭지 물을 약하게 틀어 동파 예방",
+          "심뇌혈관 질환자는 아침 급격한 야외운동 피하기"
+        ],
+        donts: [
+          "밀폐된 실내에서 난로/번개탄 장시간 켜두지 않기",
+          "동상 부위를 갑자기 뜨거운 물에 담그지 않기",
+          "빙판길에서 손을 주머니에 넣고 걷지 않기"
+        ],
+        checklists: {
+          before: [
+            { id: "c_b1", text: "수도계량기 보온재(헌옷, 보온재) 채우고 테이핑하기" },
+            { id: "c_b2", text: "외출 시 동파 방지를 위해 수도꼭지 물 약하게 흘려놓기" },
+            { id: "c_b3", text: "차량 월동 장비(스노우 체인, 서리제거기) 점검" }
+          ],
+          during: [
+            { id: "c_d1", text: "외출 시 내복, 얇은 옷 여러 겹 입고 장갑/목도리 필수" },
+            { id: "c_d2", text: "빙판길 보행 시 주머니에서 손 빼고 보폭 줄여 걷기" },
+            { id: "c_d3", text: "전열기구 과다 사용으로 인한 화재 및 정전 주의하기" }
+          ],
+          after: [
+            { id: "c_a1", text: "수도관 동파 시 미지근한 물이나 드라이기로 천천히 녹이기" },
+            { id: "c_a2", text: "동상 의심 시 따뜻한 물(37~40도)로 녹인 후 병원 방문" }
+          ]
+        }
+      },
+      rain: {
+        title: "호우 (Heavy Rain)",
+        icon: "🌧️",
+        bgColor: "var(--rain-bg)",
+        textColor: "var(--rain-color)",
+        desc: "단시간에 집중적으로 많은 비가 내려 침수 및 산사태 위험이 높은 상황",
+        dos: [
+          "하천변, 산책로, 지하차도 절대 출입 금지",
+          "하수구, 배수구 이물질 미리 청소하기",
+          "침수 위험 지역 주차 차량 안전한 곳 이동",
+          "기상 특보 및 실시간 뉴스 지속 확인"
+        ],
+        donts: [
+          "물에 잠긴 지하차도나 도로에 차로 진입하지 않기",
+          "침수된 수풀이나 하수도 덮개 근처 접근 금지",
+          "산사태 우려 지역 야영 및 등산 금지"
+        ],
+        checklists: {
+          before: [
+            { id: "r_b1", text: "집 안팎의 하수구 및 배수구 막힘 점검하기" },
+            { id: "r_b2", text: "침수 우려 지역(지하주차장 등) 차량 안전지대 이동" },
+            { id: "r_b3", text: "비상용 전등 및 보조 배터리 챙기기" }
+          ],
+          during: [
+            { id: "r_d1", text: "침수된 도로, 하천변, 지하차도 접근 절대 금지" },
+            { id: "r_d2", text: "집 안의 창문과 문을 단단히 잠그고 실내 대기" },
+            { id: "r_d3", text: "지하차도나 지하주차장에 물이 차면 즉시 차량 탈출" }
+          ],
+          after: [
+            { id: "r_a1", text: "가스 누출 가능성이 있으므로 점검 전 밸브 차단" },
+            { id: "r_a2", text: "침수된 집은 전원 차단 후 전문 점검을 받은 뒤 들어갈 것" }
+          ]
+        }
+      },
+      typhoon: {
+        title: "태풍 (Typhoon)",
+        icon: "🌀",
+        bgColor: "var(--typhoon-bg)",
+        textColor: "var(--typhoon-color)",
+        desc: "강한 바람과 집중호우를 동반한 대형 강풍 재난 상황",
+        dos: [
+          "창문 창틀 강하게 고정 (테이프/신문지 활용)",
+          "베란다 실외기, 화분 등 날아갈 물건 실내 이동",
+          "외출을 일체 자제하고 안전한 실내 머물기",
+          "비상연락망 및 대피소 사전 확인"
+        ],
+        donts: [
+          "강풍 시 창문 가까이에 서있지 않기",
+          "공사장, 전신주, 가로등 근처 접근 하지 않기",
+          "해안가 파도 구경이나 선박 점검 금지"
+        ],
+        checklists: {
+          before: [
+            { id: "t_b1", text: "창문 창틀 사이에 틈이 없도록 문풍지나 테이프 고정" },
+            { id: "t_b2", text: "실외 화분, 간판 등 날아가기 쉬운 물건 실내 이동" },
+            { id: "t_b3", text: "정전 대비 손전등 및 비상약품 미리 챙기기" }
+          ],
+          during: [
+            { id: "t_d1", text: "창문과 떨어진 실내 안쪽 장소에 대기하기" },
+            { id: "t_d2", text: "외출 전면 중단 및 라디오/스마트폰으로 기상 상황 파악" },
+            { id: "t_d3", text: "운전 중일 경우 속도를 줄이고 가로등/전신주 피하기" }
+          ],
+          after: [
+            { id: "t_a1", text: "파손된 전선, 가로등 감전 위험 있으므로 절대 접근 금지" },
+            { id: "t_a2", text: "사소한 부상자 발생 시 비상약으로 응급처치 후 병원 이동" }
+          ]
+        }
+      },
+      dust: {
+        title: "미세먼지 (Fine Dust)",
+        icon: "😷",
+        bgColor: "var(--dust-bg)",
+        textColor: "var(--dust-color)",
+        desc: "대기 중 초미세먼지 농도가 매우 높은 호흡기 위협 상황",
+        dos: [
+          "외출 시 KF94 / KF80 보건용 마스크 필수 착용",
+          "외출 후 손 씻기, 세안, 양치질 구석구석 하기",
+          "물 자주 마셔서 호흡기 노폐물 배출 돕기",
+          "실내 공기청정기 가동 및 외출 최소화"
+        ],
+        donts: [
+          "마스크 없이 무리한 야외 운동/조깅 하지 않기",
+          "환기 없이 오랫동안 요리하거나 연기 발생시키지 않기",
+          "외출 후 씻지 않고 침대에 눕지 않기"
+        ],
+        checklists: {
+          before: [
+            { id: "d_b1", text: "오늘의 미세먼지 농도 수치 앱으로 확인하기" },
+            { id: "d_b2", text: "외출용 KF94 마스크 및 인공눈물 챙기기" }
+          ],
+          during: [
+            { id: "d_d1", text: "외출 시 밀착력 있게 마스크 틈새 없이 착용하기" },
+            { id: "d_d2", text: "야외 운동 및 무리한 야외 활동 취소하기" },
+            { id: "d_d3", text: "수분을 충분히 섭취하여 목 건조 예방하기" }
+          ],
+          after: [
+            { id: "d_a1", text: "귀가 즉시 옷 털기 및 손 씻기, 샤워하기" },
+            { id: "d_a2", text: "눈이 뻑뻑할 경우 손으로 비비지 말고 인공눈물 사용" }
+          ]
+        }
+      },
+      quake: {
+        title: "지진 (Earthquake)",
+        icon: "🌋",
+        bgColor: "var(--quake-bg)",
+        textColor: "var(--quake-color)",
+        desc: "땅이 흔들리고 건물 붕괴 및 낙하물 위험이 발생하는 상황",
+        dos: [
+          "흔들릴 때 튼튼한 탁자 아래 들어가 머리 보호 (방석/가방)",
+          "흔들림이 멈추면 가스/전기 차단 후 문 열어 출구 확보",
+          "건물 밖 탈출 시 계단 이용 (엘리베이터 금지)",
+          "넓은 공터나 운동장 등 낙하물 없는 곳으로 대피"
+        ],
+        donts: [
+          "지진 발생 중 엘리베이터 절대 탑승 금지",
+          "유리창, 장식장, 담일 근처에 서있지 않기",
+          "대피 시 차를 타고 이동하지 않기 (도로 통제)"
+        ],
+        checklists: {
+          before: [
+            { id: "q_b1", text: "집 안의 덤벨, 책장 등 무거운 물건 고정해두기" },
+            { id: "q_b2", text: "가족 간의 비상 대피 장소 및 연락망 미리 공유" },
+            { id: "q_b3", text: "생존가방(물, 비상식량, 라디오, 렌턴) 위치 확인" }
+          ],
+          during: [
+            { id: "q_d1", text: "탁자 밑으로 들어가 다리를 잡고 머리 감싸기" },
+            { id: "q_d2", text: "흔들림 멈추면 출구(문) 확보하고 가스/전기 차단" },
+            { id: "q_d3", text: "대피 시 계단만 이용! (엘리베이터 절대 금지)" }
+          ],
+          after: [
+            { id: "q_a1", text: "여진 가능성에 대비해 라디오 방송 계속 청취" },
+            { id: "q_a2", text: "가스 냄새가 나면 창문을 열고 즉시 대피할 것" }
+          ]
+        }
+      },
+      fire: {
+        title: "화재 (Fire)",
+        icon: "🔥",
+        bgColor: "var(--fire-bg)",
+        textColor: "var(--fire-color)",
+        desc: "건물 내 연기 및 화염이 급격히 확산되는 화재 위급 상황",
+        dos: [
+          "젖은 수건으로 코와 입을 막고 자세를 낮춰 대피",
+          "불이 나면 '불이야!' 크게 외치고 비상벨 누르기",
+          "엘리베이터 금지! 비상계단 이용하기",
+          "방 문 손잡이가 뜨거우면 문을 열지 말 것"
+        ],
+        donts: [
+          "귀중품 챙기느라 대피 시간 지체하지 않기",
+          "연기가 가득한 곳에서 일어서서 뛰지 않기",
+          "엘리베이터 타고 대피 시도하지 않기"
+        ],
+        checklists: {
+          before: [
+            { id: "f_b1", text: "소화기 위치 및 사용법(핀 뽑고 손잡이 움켜쥐기) 숙지" },
+            { id: "f_b2", text: "우리 집 비상구 및 완강기 위치 점검하기" },
+            { id: "f_b3", text: "단독경보형 감지기 정상 작동 확인" }
+          ],
+          during: [
+            { id: "f_d1", text: "젖은 옷이나 수건으로 코와 입을 가리기" },
+            { id: "f_d2", text: "자세를 낮추고 벽면을 따라 한쪽 방향으로 대피" },
+            { id: "f_d3", text: "문 열기 전 손잡이를 손등으로 대보고 열기" }
+          ],
+          after: [
+            { id: "f_a1", text: "대피 후 절대로 물건을 찾으러 다시 들어가지 않기" },
+            { id: "f_a2", text: "119 구조대원에게 미처 대피하지 못한 인원 알리기" }
+          ]
+        }
+      }
+    };
+
+    const QUICK_CHECKLIST_DATA = [
+      { id: "qc_1", text: "기상 특보 및 안전 안내 문자 확인했나요?", subtext: "폭염/호우/태풍 등 오늘 날씨 경보 체크" },
+      { id: "qc_2", text: "창문 및 베란다 문을 단단히 잠갔나요?", subtext: "강풍 및 빗물 침수 대비 문단속" },
+      { id: "qc_3", text: "미사용 가스 밸브 차단 & 전열기 코드를 뽑았나요?", subtext: "화재 및 정전/감전 예방" },
+      { id: "qc_4", text: "비상용품(물, 마스크, 비상약, 보조배터리) 챙겼나요?", subtext: "개인 필수 의약품 및 통신 대비" },
+      { id: "qc_5", text: "어르신/어린이/반려동물 안전 상태 확인했나요?", subtext: "취약계층 연락처 및 대피 동선 확인" }
+    ];
+
+    const VULNERABLE_DATA = {
+      senior: {
+        title: "👵 어르신/노약자 필수 주의사항",
+        items: [
+          "폭염/한파 특보 시 논·밭일 및 야외 작업 완전 중단하기",
+          "평소 복용하시는 당뇨·혈압약 등 필수 상비약은 3일분 이상 비상 가방에 챙기기",
+          "어지러움증이나 두통 발생 시 무리하게 걷지 말고 주변 쉼터나 그늘에서 즉시 휴식",
+          "비상 시 보호자 및 119로 빠르게 연락할 수 있도록 폰 단축키 지정해두기"
+        ]
+      },
+      child: {
+        title: "👶 아동 및 어린이 동반 가구 지침",
+        items: [
+          "아이의 옷 주머니나 가방에 [이름, 보호자 연락처, 혈액형] 적힌 비상 카드 넣기",
+          "화재/지진 발생 시 '코와 입을 막고 자세 낮추기', '엘리베이터 금지' 교육하기",
+          "태풍·호우 시 위험한 하천변, 공사장, 물웅덩이 근처로 절대 가지 않도록 지도",
+          "대피 시 아이 손을 꼭 잡고 이동하며, 당황하지 않도록 안심시키기"
+        ]
+      },
+      pet: {
+        title: "🐾 반려동물 동반 가구 대피 지침",
+        items: [
+          "반려동물 전용 대피 이동장(케이지) 및 사료/물(최소 3일분) 사전 준비",
+          "지자체 대피소 중 반려동물 동반 입소 가능 여부 사전 확인 (불가 시 임시 위탁장소 파악)",
+          "이동 시 밖으로 튕겨나가지 않도록 몸줄/목줄 및 입마개(필요시) 착용",
+          "외출 및 대피 시 광견병 예방접종 표찰 및 인식표 반드시 착용"
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       STATE MANAGEMENT
+       ========================================================================== */
+    let currentCategory = "heat";
+    let currentPhase = "during"; // 'before', 'during', 'after'
+    let currentVuln = "senior";
+    let completedChecklistIds = new Set(JSON.parse(localStorage.getItem("safety_checklist_completed") || "[]"));
+
+    /* ==========================================================================
+       DOM ELEMENTS
+       ========================================================================== */
+    const appContainer = document.querySelector('.app-container');
+    const searchInput = document.getElementById('search-input');
+    const searchClearBtn = document.getElementById('search-clear-btn');
+    const disasterTabs = document.getElementById('disaster-tabs');
+    const disasterContentArea = document.getElementById('disaster-content-area');
+    const quickChecklistContainer = document.getElementById('quick-checklist-container');
+    const quickProgressFill = document.getElementById('quick-progress-fill');
+    const resetQuickBtn = document.getElementById('reset-quick-btn');
+    const searchNoResults = document.getElementById('search-no-results');
+    const vulnTabs = document.getElementById('vuln-tabs');
+    const vulnCardContent = document.getElementById('vuln-card-content');
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
+
+    /* ==========================================================================
+       INIT APP
+       ========================================================================== */
+    function initApp() {
+      // Restore Theme
+      const savedTheme = localStorage.getItem('safety_theme') || 'light';
+      setTheme(savedTheme);
+
+      // Restore Font Size
+      const savedFontSize = localStorage.getItem('safety_fontsize') || 'medium';
+      setFontSize(savedFontSize);
+
+      // Render Components
+      renderQuickChecklist();
+      renderCategoryContent();
+      renderVulnerableCard();
+
+      // Setup Event Listeners
+      setupEventListeners();
+    }
+
+    /* ==========================================================================
+       THEME & ACCESSIBILITY CONTROLS
+       ========================================================================== */
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('safety_theme', theme);
+
+      if (theme === 'light') {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = '라이트';
+      } else if (theme === 'dark') {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = '다크';
+      } else if (theme === 'blackout') {
+        themeIcon.textContent = '🔦';
+        themeText.textContent = '정전대비';
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      if (current === 'light') setTheme('dark');
+      else if (current === 'dark') setTheme('blackout');
+      else setTheme('light');
+    }
+
+    function setFontSize(size) {
+      document.documentElement.setAttribute('data-fontsize', size);
+      localStorage.setItem('safety_fontsize', size);
+
+      document.querySelectorAll('.font-zoom-group .btn-icon').forEach(btn => btn.classList.remove('active'));
+      if (size === 'small') document.getElementById('btn-font-sm').classList.add('active');
+      if (size === 'medium') document.getElementById('btn-font-md').classList.add('active');
+      if (size === 'large') document.getElementById('btn-font-lg').classList.add('active');
+    }
+
+    /* ==========================================================================
+       RENDER FUNCTIONS
+       ========================================================================== */
+
+    // 1. Render Quick Checklist
+    function renderQuickChecklist() {
+      let completedCount = 0;
+      let html = '';
+
+      QUICK_CHECKLIST_DATA.forEach(item => {
+        const isDone = completedChecklistIds.has(item.id);
+        if (isDone) completedCount++;
+
+        html += `
+          <div class="check-item ${isDone ? 'completed' : ''}" data-id="${item.id}">
+            <div class="custom-checkbox">${isDone ? '✓' : ''}</div>
+            <div class="item-content">
+              <div class="item-text">${item.text}</div>
+              <div class="item-subtext">${item.subtext}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      quickChecklistContainer.innerHTML = html;
+
+      // Update Progress Bar
+      const percentage = Math.round((completedCount / QUICK_CHECKLIST_DATA.length) * 100);
+      quickProgressFill.style.width = `${percentage}%`;
+    }
+
+    // 2. Render Disaster Category Content
+    function renderCategoryContent() {
+      const data = DISASTER_DATA[currentCategory];
+      if (!data) return;
+
+      const phaseChecklists = data.checklists[currentPhase] || [];
+
+      let html = `
+        <!-- Category Banner -->
+        <div class="category-banner" style="background-color: ${data.bgColor}; color: ${data.textColor};">
+          <div class="banner-icon">${data.icon}</div>
+          <div class="banner-info">
+            <h2>${data.title}</h2>
+            <p>${data.desc}</p>
+          </div>
+        </div>
+
+        <!-- DOs & DON'Ts Badges -->
+        <div class="dos-donts-grid">
+          <div class="do-box">
+            <div class="box-title"><span>✅</span> 필수 행동 (DO)</div>
+            <ul class="box-list">
+              ${data.dos.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="dont-box">
+            <div class="box-title"><span>⚠️</span> 금지 사항 (DON'T)</div>
+            <ul class="box-list">
+              ${data.donts.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Timeline Phase Sub-Tabs -->
+        <div class="phase-subtabs">
+          <button class="phase-btn ${currentPhase === 'before' ? 'active' : ''}" data-phase="before">1단계: 발생 전 예방</button>
+          <button class="phase-btn ${currentPhase === 'during' ? 'active' : ''}" data-phase="during">2단계: 발생 중 대피</button>
+          <button class="phase-btn ${currentPhase === 'after' ? 'active' : ''}" data-phase="after">3단계: 발생 후 조치</button>
+        </div>
+
+        <!-- Phase Interactive Checklist -->
+        <div class="card" style="margin-bottom: 12px;">
+          <div class="card-header" style="margin-bottom: 8px;">
+            <div class="card-title" style="font-size: var(--font-sm);">
+              <span>📌</span> ${currentPhase === 'before' ? '발생 전 준비' : currentPhase === 'during' ? '대피 중 행동' : '대피 후 안전'} 체크리스트
+            </div>
+          </div>
+          <div class="checklist-items">
+            ${phaseChecklists.map(item => {
+              const isDone = completedChecklistIds.has(item.id);
+              return `
+                <div class="check-item ${isDone ? 'completed' : ''}" data-id="${item.id}">
+                  <div class="custom-checkbox">${isDone ? '✓' : ''}</div>
+                  <div class="item-content">
+                    <div class="item-text">${item.text}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Accordion Details -->
+        <div class="accordion-item open">
+          <div class="accordion-header">
+            <span>💡 세부 안전 가이드 및 요령</span>
+            <span class="accordion-icon">▼</span>
+          </div>
+          <div class="accordion-body">
+            <p style="font-size: var(--font-xs); color: var(--text-muted); line-height: 1.6;">
+              긴급 재난 시 당황하지 않고 위 체크리스트를 순서대로 확인하십시오. 
+              비상용품은 한곳에 모아두고 119 통화 시 정확한 위치 정보를 전달하는 것이 생존률을 높입니다.
+            </p>
+          </div>
+        </div>
+      `;
+
+      disasterContentArea.innerHTML = html;
+    }
+
+    // 3. Render Vulnerable Group Card
+    function renderVulnerableCard() {
+      const data = VULNERABLE_DATA[currentVuln];
+      if (!data) return;
+
+      let html = `
+        <h3>${data.title}</h3>
+        <ul class="bullet-list">
+          ${data.items.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      `;
+      vulnCardContent.innerHTML = html;
+    }
+
+    /* ==========================================================================
+       SEARCH FILTERING LOGIC
+       ========================================================================== */
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+
+      if (!q) {
+        // Clear Search -> Restore normal view
+        searchClearBtn.classList.remove('visible');
+        searchNoResults.style.display = 'none';
+        document.getElementById('quick-checklist-section').classList.remove('hidden');
+        document.getElementById('category-nav-section').classList.remove('hidden');
+        document.getElementById('vulnerable-section').classList.remove('hidden');
+        renderCategoryContent();
+        return;
+      }
+
+      searchClearBtn.classList.add('visible');
+
+      // Hide main tab sections during active search
+      document.getElementById('quick-checklist-section').classList.add('hidden');
+      document.getElementById('category-nav-section').classList.add('hidden');
+      document.getElementById('vulnerable-section').classList.add('hidden');
+
+      // Filter matches across all disaster categories
+      let matchedHtml = '';
+      let matchCount = 0;
+
+      Object.keys(DISASTER_DATA).forEach(catKey => {
+        const cat = DISASTER_DATA[catKey];
+        let catMatches = [];
+
+        // Check title or dos/donts
+        if (cat.title.toLowerCase().includes(q) || cat.desc.toLowerCase().includes(q)) {
+          catMatches.push(...cat.dos, ...cat.donts);
+        }
+
+        // Check checklists
+        ['before', 'during', 'after'].forEach(phase => {
+          cat.checklists[phase].forEach(item => {
+            if (item.text.toLowerCase().includes(q)) {
+              catMatches.push(item.text);
+            }
+          });
+        });
+
+        if (catMatches.length > 0) {
+          matchCount++;
+          matchedHtml += `
+            <div class="card" style="margin-bottom: 12px; border-left: 4px solid ${cat.textColor};">
+              <div class="card-title" style="color: ${cat.textColor}; font-size: var(--font-sm); margin-bottom: 8px;">
+                <span>${cat.icon}</span> ${cat.title}
+              </div>
+              <ul class="bullet-list">
+                ${catMatches.map(m => `<li>${highlightMatch(m, q)}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+      });
+
+      if (matchCount > 0) {
+        searchNoResults.style.display = 'none';
+        disasterContentArea.innerHTML = `
+          <div class="section-label" style="margin-bottom: 12px;">
+            <span>🔍 '${q}' 검색 결과 (${matchCount}개 카테고리)</span>
+          </div>
+          ${matchedHtml}
+        `;
+      } else {
+        disasterContentArea.innerHTML = '';
+        searchNoResults.style.display = 'block';
+      }
+    }
+
+    function highlightMatch(text, query) {
+      const regex = new RegExp(`(${query})`, 'gi');
+      return text.replace(regex, `<mark style="background-color: var(--warning-light); color: var(--text-main); font-weight:800; padding:0 2px; border-radius:2px;">$1</mark>`);
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS
+       ========================================================================== */
+    function setupEventListeners() {
+      // Theme Switcher
+      themeToggleBtn.addEventListener('click', toggleTheme);
+
+      // Font Zooming
+      document.getElementById('btn-font-sm').addEventListener('click', () => setFontSize('small'));
+      document.getElementById('btn-font-md').addEventListener('click', () => setFontSize('medium'));
+      document.getElementById('btn-font-lg').addEventListener('click', () => setFontSize('large'));
+
+      // Quick Checklist Item Click (Delegate)
+      quickChecklistContainer.addEventListener('click', (e) => {
+        const item = e.target.closest('.check-item');
+        if (!item) return;
+        const id = item.dataset.id;
+        toggleChecklist(id);
+        renderQuickChecklist();
+      });
+
+      // Quick Reset Button
+      resetQuickBtn.addEventListener('click', () => {
+        QUICK_CHECKLIST_DATA.forEach(i => completedChecklistIds.delete(i.id));
+        saveChecklistState();
+        renderQuickChecklist();
+      });
+
+      // Disaster Category Tabs Click
+      disasterTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-tab-btn');
+        if (!btn) return;
+
+        document.querySelectorAll('.cat-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        currentCategory = btn.dataset.cat;
+        renderCategoryContent();
+      });
+
+      // Disaster Content Dynamic Events (Sub-tabs, Accordion, Checklists)
+      disasterContentArea.addEventListener('click', (e) => {
+        // Phase Sub-tab click
+        const phaseBtn = e.target.closest('.phase-btn');
+        if (phaseBtn) {
+          currentPhase = phaseBtn.dataset.phase;
+          renderCategoryContent();
+          return;
+        }
+
+        // Category Checklist toggle
+        const checkItem = e.target.closest('.check-item');
+        if (checkItem) {
+          const id = checkItem.dataset.id;
+          toggleChecklist(id);
+          renderCategoryContent();
+          return;
+        }
+
+        // Accordion toggle
+        const accordionHeader = e.target.closest('.accordion-header');
+        if (accordionHeader) {
+          const accordionItem = accordionHeader.closest('.accordion-item');
+          accordionItem.classList.toggle('open');
+          return;
+        }
+      });
+
+      // Vulnerable Group Tabs
+      vulnTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.vuln-tab-btn');
+        if (!btn) return;
+
+        document.querySelectorAll('.vuln-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        currentVuln = btn.dataset.vuln;
+        renderVulnerableCard();
+      });
+
+      // Search Input
+      searchInput.addEventListener('input', (e) => {
+        handleSearch(e.target.value);
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        handleSearch('');
+        searchInput.focus();
+      });
+
+      // Print Button Handler
+      const printBtn = document.getElementById('print-action-btn');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          window.print();
+        });
+      }
+    }
+
+    function toggleChecklist(id) {
+      if (completedChecklistIds.has(id)) {
+        completedChecklistIds.delete(id);
+      } else {
+        completedChecklistIds.add(id);
+      }
+      saveChecklistState();
+    }
+
+    function saveChecklistState() {
+      localStorage.setItem('safety_checklist_completed', JSON.stringify(Array.from(completedChecklistIds)));
+    }
+
+    // Run Initialization
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
